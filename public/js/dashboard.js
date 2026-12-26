@@ -50,14 +50,18 @@ function populateFilters() {
 }
 ["repoFilter","branchFilter","statusFilter","fromDate","toDate"].forEach(id=>$(id).addEventListener("change",render));
 $("reset").addEventListener("click",()=>{["repoFilter","branchFilter","statusFilter","fromDate","toDate"].forEach(id=>$(id).value="");render();});
-try {
-  const response=await fetch("./public/data/results.json");
-  if(!response.ok) throw new Error("No results dataset found yet. Run the collector workflow first.");
-  const data=await response.json();
-  allExecutions=data.executions||[];
-  $("updated").textContent=`Updated ${dateFmt(data.generatedAt)}`;
-  populateFilters();render();
-} catch(error) {
-  $("updated").textContent=error.message;
-  $("metrics").innerHTML='<div class="metric"><small>Dashboard status</small><strong>Awaiting results</strong></div>';
+async function loadResults() {
+  try {
+    const response=await fetch("./data/results.json");
+    if(!response.ok) throw new Error("No results dataset found yet. Run the collector workflow first.");
+    const data=await response.json();
+    allExecutions=data.executions||[];
+    $("updated").textContent=`Updated ${dateFmt(data.generatedAt)}`;
+    populateFilters();render();
+  } catch(error) {
+    $("updated").textContent=error.message;
+    $("metrics").innerHTML='<div class="metric"><small>Dashboard status</small><strong>Awaiting results</strong></div>';
+  }
 }
+
+loadResults();

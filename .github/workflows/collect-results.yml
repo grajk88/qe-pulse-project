@@ -55,7 +55,7 @@ jobs:
       - name: Verify dashboard data
         run: |
           test -s public/data/results.json
-          test -f dist-site/public/data/results.json
+          test -f dist-site/data/results.json
           node -e 'const d=require("./public/data/results.json"); console.log(`Dashboard data: ${d.executions?.length ?? 0} executions`); if (!d.executions?.length) process.exit(1)'
 
       - name: Upload dashboard site
