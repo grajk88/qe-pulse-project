@@ -1,23 +1,24 @@
 {
   "repositories": [
     {
-      "id": "ado-project-a",
-      "name": "Project A",
+      "id": "workday-demo-project",
+      "name": "workday-demo-project",
       "provider": "azure-devops",
-      "organisation": "your-organisation",
-      "project": "Project A",
+      "organisation": "vgrk2017",
+      "project": "workday-demo-project",
       "pipelineId": 12,
-      "artifactName": "playwright-results",
+      "artifactName": "TestResults",
       "branch": "main",
       "enabled": false
     },
     {
-      "id": "github-project-b",
-      "name": "Project B",
-      "provider": "github",
-      "owner": "your-github-org",
-      "repository": "project-b",
-      "artifactName": "playwright-results",
+      "id": "api-demo-project",
+      "name": "api-demo-project",
+      "provider": "azure-devops",
+      "organisation": "vgrk2017",
+      "project": "api-demo-project",
+      "pipelineId": 13,
+      "artifactName": "TestResults",
       "branch": "main",
       "enabled": false
     }
