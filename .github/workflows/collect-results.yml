@@ -52,16 +52,16 @@ jobs:
       - name: Build static dashboard
         run: npm run build
 
-      - name: Prepare static site
+      - name: Verify dashboard data
         run: |
-          mkdir -p site/public
-          cp index.html site/
-          cp -R public/css public/js public/data site/public/
+          test -s public/data/results.json
+          test -f dist-site/public/data/results.json
+          node -e 'const d=require("./public/data/results.json"); console.log(`Dashboard data: ${d.executions?.length ?? 0} executions`); if (!d.executions?.length) process.exit(1)'
 
       - name: Upload dashboard site
         uses: actions/upload-pages-artifact@v3
         with:
-          path: site
+          path: dist-site
 
   deploy:
     needs: collect-and-publish
