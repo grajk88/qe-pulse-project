@@ -5,22 +5,22 @@
       "name": "workday-demo-project",
       "provider": "azure-devops",
       "organisation": "vgrk2017",
-      "project": "workday-demo-project",
+      "project": "Quality Engineering Labs",
       "pipelineId": 12,
       "artifactName": "TestResults",
       "branch": "main",
-      "enabled": false
+      "enabled": true
     },
     {
       "id": "api-demo-project",
       "name": "api-demo-project",
       "provider": "azure-devops",
       "organisation": "vgrk2017",
-      "project": "api-demo-project",
+      "project": "Quality Engineering Labs",
       "pipelineId": 13,
       "artifactName": "TestResults",
       "branch": "main",
-      "enabled": false
+      "enabled": true
     }
   ]
 }

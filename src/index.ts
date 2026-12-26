@@ -1,5 +1,5 @@
 import "dotenv/config";
-import { readFile, mkdir, rm } from "node:fs/promises";
+import { readFile, mkdir, rm, readdir } from "node:fs/promises";
 import path from "node:path";
 import { execFile } from "node:child_process";
 import { promisify } from "node:util";
@@ -17,9 +17,20 @@ await mkdir(tempDir, { recursive: true });
 async function extractPlaywrightJson(zipPath: string, destination: string): Promise<string> {
   const extractDir = `${destination}-extracted`;
   await mkdir(extractDir, { recursive: true });
-  await execFileAsync("unzip", ["-o", zipPath, "-d", extractDir]);
-  const { stdout } = await execFileAsync("find", [extractDir, "-type", "f", "-name", "*.json"]);
-  const candidates = stdout.split("\n").filter(Boolean);
+  if (process.platform === "win32") {
+    await execFileAsync("tar", ["-xf", zipPath, "-C", extractDir]);
+  } else {
+    await execFileAsync("unzip", ["-o", zipPath, "-d", extractDir]);
+  }
+  const candidates: string[] = [];
+  async function findJsonFiles(directory: string): Promise<void> {
+    for (const entry of await readdir(directory, { withFileTypes: true })) {
+      const entryPath = path.join(directory, entry.name);
+      if (entry.isDirectory()) await findJsonFiles(entryPath);
+      else if (entry.name.endsWith(".json")) candidates.push(entryPath);
+    }
+  }
+  await findJsonFiles(extractDir);
   for (const candidate of candidates) {
     try {
       const parsed = JSON.parse(await readFile(candidate, "utf8"));

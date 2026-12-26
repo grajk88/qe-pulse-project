@@ -77,7 +77,7 @@ GitHub entries need `owner`, `repository` and `artifactName`.
 
 ## 3. Run locally
 
-Requirements: Node.js 22+ and the `unzip` utility.
+Requirements: Node.js 22+ and `tar` on Windows (included with supported Windows versions) or `unzip` on macOS/Linux.
 
 ```bash
 npm run typecheck
