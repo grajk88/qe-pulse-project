@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>QE Pulse | Playwright Test Dashboard</title>
+  <link rel="stylesheet" href="./public/css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <header class="topbar"><div><div class="eyebrow">QUALITY ENGINEERING</div><h1>QE Pulse</h1><p>Centralised Playwright execution intelligence</p></div><div id="updated" class="updated">Loading data…</div></header>
+  <main>
+    <section class="filters">
+      <label>Repository<select id="repoFilter"><option value="">All repositories</option></select></label>
+      <label>Branch<select id="branchFilter"><option value="">All branches</option></select></label>
+      <label>Status<select id="statusFilter"><option value="">All statuses</option><option>failed</option><option>passed</option><option>skipped</option><option>timedOut</option></select></label>
+      <label>From<input type="date" id="fromDate"></label>
+      <label>To<input type="date" id="toDate"></label>
+      <button id="reset">Reset filters</button>
+    </section>
+    <section class="metrics" id="metrics"></section>
+    <section class="charts"><article class="panel"><h2>Execution trend</h2><canvas id="trendChart"></canvas></article><article class="panel"><h2>Test outcomes</h2><canvas id="outcomeChart"></canvas></article></section>
+    <section class="panel"><div class="section-head"><h2>Execution history</h2><span id="executionCount"></span></div><div class="table-wrap"><table><thead><tr><th>Repository</th><th>Provider</th><th>Branch</th><th>Run</th><th>Date</th><th>Total</th><th>Passed</th><th>Failed</th><th>Skipped</th><th>Pass rate</th></tr></thead><tbody id="executionRows"></tbody></table></div></section>
+    <section class="panel"><div class="section-head"><h2>Failed tests</h2><span id="failedCount"></span></div><div class="table-wrap"><table><thead><tr><th>Repository</th><th>Test</th><th>File</th><th>Status</th><th>Error</th></tr></thead><tbody id="failedRows"></tbody></table></div></section>
+  </main>
+  <footer>QE Pulse · Playwright JSON reporter only</footer>
+  <script type="module" src="./public/js/dashboard.js"></script>
+</body></html>

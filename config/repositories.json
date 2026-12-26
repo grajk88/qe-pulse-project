@@ -1,0 +1,25 @@
+{
+  "repositories": [
+    {
+      "id": "ado-project-a",
+      "name": "Project A",
+      "provider": "azure-devops",
+      "organisation": "your-organisation",
+      "project": "Project A",
+      "pipelineId": 12,
+      "artifactName": "playwright-results",
+      "branch": "main",
+      "enabled": false
+    },
+    {
+      "id": "github-project-b",
+      "name": "Project B",
+      "provider": "github",
+      "owner": "your-github-org",
+      "repository": "project-b",
+      "artifactName": "playwright-results",
+      "branch": "main",
+      "enabled": false
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+name: Collect Playwright results and publish QE Pulse
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "15 * * * *"
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  collect-and-publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout QE Pulse
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Collect Playwright JSON artifacts
+        env:
+          AZURE_DEVOPS_ORG: ${{ secrets.AZURE_DEVOPS_ORG }}
+          AZURE_DEVOPS_PAT: ${{ secrets.AZURE_DEVOPS_PAT }}
+          GITHUB_TOKEN: ${{ secrets.COLLECTOR_GITHUB_TOKEN }}
+        run: npm run collect
+
+      - name: Commit collected history
+        run: |
+          git config user.name "qe-pulse-bot"
+          git config user.email "qe-pulse-bot@users.noreply.github.com"
+          git add data/history public/data/results.json
+          git diff --cached --quiet || (git commit -m "chore: update Playwright test results" && git push)
+
+      - name: Build static dashboard
+        run: npm run build
+        continue-on-error: true
+
+      - name: Prepare static site
+        run: |
+          mkdir -p site/public
+          cp index.html site/
+          cp -R public/css public/js public/data site/public/
+
+      - name: Upload dashboard site
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    needs: collect-and-publish
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
