@@ -3,11 +3,20 @@
 <head>
   <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <title>QE Pulse | Playwright Test Dashboard</title>
-  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="./css/style.css">
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 <body>
-  <header class="topbar"><div><div class="eyebrow">QUALITY ENGINEERING</div><h1>QE Pulse</h1><p>Centralised Playwright execution intelligence</p></div><div id="updated" class="updated">Loading data…</div></header>
+  <header class="topbar">
+    <div class="topbar-main">
+      <div class="brand-mark">QE</div>
+      <div><div class="eyebrow">QUALITY ENGINEERING</div><h1>QE Pulse</h1><p>Centralised Playwright execution intelligence</p></div>
+    </div>
+    <div class="topbar-right">
+      <div id="updated" class="updated">Loading data…</div>
+      <img class="hexaware-logo" src="https://www.servicenow.com/content/dam/servicenow-assets/public/en-us/digital-graphics/ds-logos/logo-hexaware.svg" alt="Hexaware" onerror="this.onerror=null;this.src='./images/hexaware-logo.svg'">
+    </div>
+  </header>
   <main>
     <section class="filters">
       <label>Repository<select id="repoFilter"><option value="">All repositories</option></select></label>

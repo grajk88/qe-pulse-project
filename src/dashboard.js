@@ -25,8 +25,8 @@ function render() {
   const total=tests.length, flaky=tests.filter(t=>t.status==="passed"&&t.retries>0).length;
   const rate=total ? (passed/total*100).toFixed(1) : "0.0";
   $("metrics").innerHTML = [
-    ["Executions",fmt(executions.length),"#e8edf5"],["Total tests",fmt(total),"#e8edf5"],
-    ["Passed",fmt(passed),"#48d6a0"],["Failed",fmt(failed),"#ff737d"],["Pass rate",`${rate}%`,"#78a9ff"]
+    ["Executions",fmt(executions.length),"#1769aa"],["Total tests",fmt(total),"#1769aa"],
+    ["Passed",fmt(passed),"#16805d"],["Failed",fmt(failed),"#d63d55"],["Pass rate",`${rate}%`,"#1769aa"]
   ].map(([label,value,color])=>`<div class="metric"><small>${label}</small><strong style="color:${color}">${value}</strong></div>`).join("");
   $("executionCount").textContent = `${executions.length} executions`;
   $("executionRows").innerHTML = executions.map(e=>`<tr><td>${escapeHtml(e.repositoryName)}</td><td>${escapeHtml(e.provider)}</td><td>${escapeHtml(e.branch)}</td><td>${e.runUrl?`<a href="${escapeHtml(e.runUrl)}" target="_blank" rel="noreferrer">${escapeHtml(e.runId)}</a>`:escapeHtml(e.runId)}</td><td>${dateFmt(e.startedAt)}</td><td>${fmt(e.stats.total)}</td><td class="good">${fmt(e.stats.passed)}</td><td class="bad">${fmt(e.stats.failed)}</td><td>${fmt(e.stats.skipped)}</td><td>${e.stats.passRate}%</td></tr>`).join("") || `<tr><td colspan="10">No executions match the selected filters.</td></tr>`;
@@ -38,8 +38,8 @@ function render() {
   if(trendChart) trendChart.destroy();
   if(outcomeChart) outcomeChart.destroy();
   if(window.Chart){
-    trendChart=new Chart($("trendChart"),{type:"line",data:{labels:Object.keys(byDay),datasets:[{label:"Tests executed",data:Object.values(byDay),borderColor:"#78a9ff",backgroundColor:"#78a9ff22",fill:true,tension:.3} ]},options:{responsive:true,plugins:{legend:{labels:{color:"#b9c7d9"}}},scales:{x:{ticks:{color:"#9aabc0"},grid:{color:"#26364c"}},y:{ticks:{color:"#9aabc0"},grid:{color:"#26364c"}}}}});
-    outcomeChart=new Chart($("outcomeChart"),{type:"doughnut",data:{labels:["Passed","Failed","Skipped","Timed out"],datasets:[{data:[passed,failed,skipped,timedOut],backgroundColor:["#35c99a","#f06d78","#e5b95c","#9b83e8"],borderWidth:0}]},options:{plugins:{legend:{position:"bottom",labels:{color:"#b9c7d9"}}}}});
+    trendChart=new Chart($("trendChart"),{type:"line",data:{labels:Object.keys(byDay),datasets:[{label:"Tests executed",data:Object.values(byDay),borderColor:"#1769aa",backgroundColor:"#1769aa22",fill:true,tension:.3} ]},options:{responsive:true,plugins:{legend:{labels:{color:"#55718e"}}},scales:{x:{ticks:{color:"#60758b"},grid:{color:"#dfe8f2"}},y:{ticks:{color:"#60758b"},grid:{color:"#dfe8f2"}}}}});
+    outcomeChart=new Chart($("outcomeChart"),{type:"doughnut",data:{labels:["Passed","Failed","Skipped","Timed out"],datasets:[{data:[passed,failed,skipped,timedOut],backgroundColor:["#35c99a","#f06d78","#e5b95c","#9b83e8"],borderWidth:0}]},options:{plugins:{legend:{position:"bottom",labels:{color:"#55718e"}}}}});
   }
 }
 function populateFilters() {

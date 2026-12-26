@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 190 44" role="img" aria-labelledby="title">
+  <title id="title">Hexaware</title>
+  <g fill="#1769aa">
+    <path d="M9 22 22 9l13 13-13 13z"/>
+    <path d="M22 9 35 22 22 35 9 22z" fill="#1687d9" opacity=".78"/>
+    <path d="M22 22 35 9l13 13-13 13z" fill="#57b8ef" opacity=".9"/>
+  </g>
+  <text x="54" y="29" font-family="Arial,Helvetica,sans-serif" font-size="27" font-weight="700" fill="#123b63">hexaware</text>
+</svg>
