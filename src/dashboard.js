@@ -24,9 +24,11 @@ function render() {
   const passed=count("passed"), failed=count("failed"), skipped=count("skipped"), timedOut=count("timedOut");
   const total=tests.length, flaky=tests.filter(t=>t.status==="passed"&&t.retries>0).length;
   const rate=total ? (passed/total*100).toFixed(1) : "0.0";
+  const flakyRate=total ? (flaky/total*100).toFixed(1) : "0.0";
   $("metrics").innerHTML = [
     ["Executions",fmt(executions.length),"#1769aa"],["Total tests",fmt(total),"#1769aa"],
-    ["Passed",fmt(passed),"#16805d"],["Failed",fmt(failed),"#d63d55"],["Pass rate",`${rate}%`,"#1769aa"]
+    ["Passed",fmt(passed),"#16805d"],["Failed",fmt(failed),"#d63d55"],["Pass rate",`${rate}%`,"#1769aa"],
+    ["Flaky test %",`${flakyRate}%`,"#d97706"]
   ].map(([label,value,color])=>`<div class="metric"><small>${label}</small><strong style="color:${color}">${value}</strong></div>`).join("");
   $("executionCount").textContent = `${executions.length} executions`;
   $("executionRows").innerHTML = executions.map(e=>`<tr><td>${escapeHtml(e.repositoryName)}</td><td>${escapeHtml(e.provider)}</td><td>${escapeHtml(e.branch)}</td><td>${e.runUrl?`<a href="${escapeHtml(e.runUrl)}" target="_blank" rel="noreferrer">${escapeHtml(e.runId)}</a>`:escapeHtml(e.runId)}</td><td>${dateFmt(e.startedAt)}</td><td>${fmt(e.stats.total)}</td><td class="good">${fmt(e.stats.passed)}</td><td class="bad">${fmt(e.stats.failed)}</td><td>${fmt(e.stats.skipped)}</td><td>${e.stats.passRate}%</td></tr>`).join("") || `<tr><td colspan="10">No executions match the selected filters.</td></tr>`;
