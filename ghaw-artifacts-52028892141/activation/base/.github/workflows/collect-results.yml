@@ -1,0 +1,82 @@
+name: Collect Playwright results and publish QE Pulse
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "15 * * * *"
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+  actions: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  collect-and-publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout QE Pulse
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Collect Playwright JSON artifacts
+        env:
+          AZURE_DEVOPS_ORG: ${{ secrets.AZURE_DEVOPS_ORG }}
+          AZURE_DEVOPS_PAT: ${{ secrets.AZURE_DEVOPS_PAT }}
+          GITHUB_TOKEN: ${{ secrets.COLLECTOR_GITHUB_TOKEN }}
+        run: npm run collect
+
+      - name: Prepare GHAW failure evidence
+        run: npm run prepare:ghaw
+
+      - name: Commit collected history
+        run: |
+          git config user.name "qe-pulse-bot"
+          git config user.email "qe-pulse-bot@users.noreply.github.com"
+          git add data/history public/data/results.json public/data/ghaw-analysis-input.json
+          git diff --cached --quiet || (git commit -m "chore: update Playwright test results" && git push)
+
+      - name: Build static dashboard
+        run: npm run build
+
+      - name: Verify dashboard data
+        run: |
+          test -s public/data/results.json
+          test -f dist-site/data/results.json
+          grep -q 'style.css?v=20261226-2' dist-site/index.html
+          node -e 'const d=require("./public/data/results.json"); console.log(`Dashboard data: ${d.executions?.length ?? 0} executions`); if (!d.executions?.length) process.exit(1)'
+
+      - name: Upload dashboard site
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist-site
+
+  deploy:
+    needs: collect-and-publish
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

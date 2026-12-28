@@ -1,0 +1,33 @@
+{
+  "engine_id": "copilot",
+  "engine_name": "GitHub Copilot CLI",
+  "model": "auto",
+  "version": "1.0.80",
+  "agent_version": "1.0.80",
+  "workflow_name": "QE Pulse failure analysis",
+  "experimental": false,
+  "supports_tools_allowlist": true,
+  "cache_memory": false,
+  "run_id": 52028892141,
+  "run_number": 1,
+  "run_attempt": "1",
+  "repository": "grajk88/qe-pulse-project",
+  "ref": "refs/heads/main",
+  "sha": "5b47c8f0716902e7633ec7b81af38da7b826d7e4",
+  "actor": "grajk88",
+  "event_name": "workflow_dispatch",
+  "target_repo": "",
+  "staged": true,
+  "allowed_domains": [
+    "defaults"
+  ],
+  "firewall_enabled": true,
+  "awf_version": "v0.28.12",
+  "awmg_version": "",
+  "agent_runtime": "",
+  "steps": {
+    "firewall": "squid"
+  },
+  "created_at": "2026-12-27T00:04:06.671Z",
+  "cli_version": "v0.88.2"
+}
